@@ -1,0 +1,502 @@
+/* Chinese Restaurant Aesthetic - Red, Gold, Lucky */
+
+:root {
+    --lucky-red: #C41E3A;
+    --deep-red: #8B0000;
+    --gold: #FFD700;
+    --light-gold: #FFF8DC;
+    --dark-gold: #B8860B;
+    --cream: #FFFEF0;
+    --cookie-brown: #D4A574;
+    --cookie-dark: #8B6914;
+    --paper-cream: #F5F5DC;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    background: linear-gradient(135deg, var(--deep-red) 0%, var(--lucky-red) 50%, #8B0000 100%);
+    min-height: 100vh;
+    color: #333;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header */
+header {
+    text-align: center;
+    padding: 30px 0;
+    border-bottom: 3px solid var(--gold);
+    margin-bottom: 30px;
+}
+
+header h1 {
+    font-size: 3rem;
+    color: var(--gold);
+    text-shadow: 3px 3px 6px rgba(0,0,0,0.5);
+    margin-bottom: 10px;
+    letter-spacing: 2px;
+}
+
+.subtitle {
+    color: var(--light-gold);
+    font-size: 1.2rem;
+    font-style: italic;
+    opacity: 0.9;
+}
+
+/* Cookie Container */
+.cookie-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 300px;
+    position: relative;
+}
+
+.cookie-wrapper {
+    position: relative;
+    width: 280px;
+    height: 200px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* The Cookie */
+.cookie {
+    position: relative;
+    width: 240px;
+    height: 160px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.cookie-left,
+.cookie-right {
+    position: absolute;
+    width: 120px;
+    height: 140px;
+    background: linear-gradient(145deg, var(--cookie-brown) 0%, var(--cookie-dark) 100%);
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    box-shadow: 
+        inset -5px -5px 15px rgba(0,0,0,0.3),
+        inset 5px 5px 15px rgba(255,255,255,0.2),
+        0 10px 30px rgba(0,0,0,0.4);
+    transition: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.cookie-left {
+    left: 20px;
+    transform: rotate(-15deg);
+    border-radius: 60% 40% 40% 60% / 70% 50% 50% 70%;
+}
+
+.cookie-right {
+    right: 20px;
+    transform: rotate(15deg);
+    border-radius: 40% 60% 60% 40% / 50% 70% 70% 50%;
+}
+
+/* Cookie texture */
+.cookie-left::before,
+.cookie-right::before {
+    content: '';
+    position: absolute;
+    top: 20%;
+    left: 20%;
+    width: 60%;
+    height: 60%;
+    background: radial-gradient(ellipse at center, rgba(139,105,20,0.3) 0%, transparent 70%);
+    border-radius: 50%;
+}
+
+/* Cracked state */
+.cookie.cracked .cookie-left {
+    transform: rotate(-35deg) translateX(-40px) translateY(20px);
+}
+
+.cookie.cracked .cookie-right {
+    transform: rotate(35deg) translateX(40px) translateY(20px);
+}
+
+/* Fortune Paper */
+.fortune-paper {
+    position: absolute;
+    width: 180px;
+    height: 60px;
+    background: var(--paper-cream);
+    border: 1px solid #ddd;
+    border-radius: 3px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+    opacity: 0;
+    transform: translateY(20px) scale(0.8);
+    transition: all 0.5s ease;
+    z-index: 5;
+}
+
+.cookie.cracked .fortune-paper {
+    opacity: 1;
+    transform: translateY(-30px) scale(1);
+}
+
+.fortune-text {
+    font-size: 0.85rem;
+    color: #333;
+    text-align: center;
+    font-style: italic;
+    line-height: 1.3;
+}
+
+.lucky-numbers {
+    font-size: 0.7rem;
+    color: var(--lucky-red);
+    margin-top: 5px;
+    font-weight: bold;
+}
+
+/* Crumbs */
+.crumbs {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.crumb {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: var(--cookie-brown);
+    border-radius: 50%;
+    opacity: 0;
+}
+
+@keyframes crumb-fall {
+    0% {
+        opacity: 1;
+        transform: translateY(0) rotate(0deg);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(100px) rotate(360deg);
+    }
+}
+
+/* Buttons */
+.actions {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin: 30px 0;
+}
+
+button {
+    padding: 15px 30px;
+    font-size: 1.1rem;
+    font-family: inherit;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.crack-btn {
+    background: linear-gradient(145deg, var(--gold) 0%, var(--dark-gold) 100%);
+    color: var(--deep-red);
+    font-weight: bold;
+    border: 3px solid var(--light-gold);
+}
+
+.crack-btn:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 8px 25px rgba(255,215,0,0.4);
+}
+
+.crack-btn:active {
+    transform: translateY(-1px) scale(0.98);
+}
+
+.new-cookie-btn {
+    background: linear-gradient(145deg, var(--lucky-red) 0%, var(--deep-red) 100%);
+    color: var(--gold);
+    font-weight: bold;
+    border: 3px solid var(--gold);
+}
+
+.new-cookie-btn:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 8px 25px rgba(196,30,58,0.4);
+}
+
+/* Fortune Display */
+.fortune-display {
+    animation: fade-in 0.8s ease;
+}
+
+@keyframes fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fortune-card {
+    background: linear-gradient(145deg, var(--light-gold) 0%, var(--cream) 100%);
+    border: 3px solid var(--gold);
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 20px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+    text-align: center;
+}
+
+.fortune-header {
+    font-size: 1.3rem;
+    color: var(--deep-red);
+    font-weight: bold;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.fortune-message {
+    font-size: 1.4rem;
+    color: #333;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    font-style: italic;
+}
+
+.lucky-numbers-display {
+    padding-top: 15px;
+    border-top: 2px dashed var(--gold);
+}
+
+.lucky-numbers-display .label {
+    color: var(--dark-gold);
+    font-weight: bold;
+    margin-right: 10px;
+}
+
+.lucky-numbers-display .numbers {
+    color: var(--lucky-red);
+    font-size: 1.2rem;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+/* Chinese Phrase Card */
+.chinese-phrase-card {
+    background: linear-gradient(145deg, #1a1a2e 0%, #16213e 100%);
+    border: 3px solid var(--gold);
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 20px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+    text-align: center;
+}
+
+.phrase-header {
+    font-size: 1.2rem;
+    color: var(--gold);
+    font-weight: bold;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.chinese-text {
+    font-size: 2.5rem;
+    color: #fff;
+    margin-bottom: 10px;
+    font-family: 'Noto Serif SC', 'SimSun', serif;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+.pinyin {
+    font-size: 1.1rem;
+    color: #aaa;
+    margin-bottom: 10px;
+    font-style: italic;
+}
+
+.english-meaning {
+    font-size: 1rem;
+    color: var(--light-gold);
+}
+
+/* Share Actions */
+.share-actions {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.share-btn,
+.copy-btn {
+    padding: 12px 25px;
+    font-size: 1rem;
+}
+
+.share-btn {
+    background: linear-gradient(145deg, #1877F2 0%, #0d5cb6 100%);
+    color: white;
+}
+
+.share-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(24,119,242,0.4);
+}
+
+.copy-btn {
+    background: linear-gradient(145deg, #28a745 0%, #1e7e34 100%);
+    color: white;
+}
+
+.copy-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(40,167,69,0.4);
+}
+
+/* Utility Classes */
+.hidden {
+    display: none !important;
+}
+
+/* Confetti */
+.confetti-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1000;
+}
+
+.confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    animation: confetti-fall 3s ease-out forwards;
+}
+
+@keyframes confetti-fall {
+    0% {
+        opacity: 1;
+        transform: translateY(-100px) rotate(0deg);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(100vh) rotate(720deg);
+    }
+}
+
+/* Shake animation for cookie */
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+    20%, 40%, 60%, 80% { transform: translateX(5px); }
+}
+
+.cookie.shaking {
+    animation: shake 0.5s ease-in-out;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 20px;
+    color: var(--light-gold);
+    opacity: 0.7;
+    margin-top: auto;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 2rem;
+    }
+    
+    .cookie-wrapper {
+        width: 240px;
+        height: 160px;
+    }
+    
+    .cookie {
+        width: 200px;
+        height: 130px;
+    }
+    
+    .cookie-left,
+    .cookie-right {
+        width: 100px;
+        height: 120px;
+    }
+    
+    .fortune-message {
+        font-size: 1.1rem;
+    }
+    
+    .chinese-text {
+        font-size: 1.8rem;
+    }
+    
+    .share-actions {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    button {
+        width: 100%;
+        max-width: 250px;
+    }
+}
+
+/* Sparkle effect */
+.sparkle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: var(--gold);
+    border-radius: 50%;
+    animation: sparkle 1s ease-in-out infinite;
+}
+
+@keyframes sparkle {
+    0%, 100% {
+        opacity: 0;
+        transform: scale(0);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}

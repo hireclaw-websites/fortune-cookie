@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🥠 Fortune Cookie</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🥠 Fortune Cookie</h1>
+            <p class="subtitle">Discover your destiny</p>
+        </header>
+
+        <main>
+            <div class="cookie-container">
+                <div class="cookie-wrapper">
+                    <div class="cookie" id="cookie">
+                        <div class="cookie-left"></div>
+                        <div class="cookie-right"></div>
+                        <div class="fortune-paper" id="fortunePaper">
+                            <div class="fortune-text" id="fortuneText"></div>
+                            <div class="lucky-numbers" id="luckyNumbers"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="crumbs" id="crumbs"></div>
+            </div>
+
+            <div class="actions">
+                <button class="crack-btn" id="crackBtn" onclick="crackCookie()">
+                    <span class="btn-text">🔨 Crack the Cookie</span>
+                </button>
+                <button class="new-cookie-btn hidden" id="newCookieBtn" onclick="resetCookie()">
+                    <span class="btn-text">🥠 New Cookie</span>
+                </button>
+            </div>
+
+            <div class="fortune-display hidden" id="fortuneDisplay">
+                <div class="fortune-card">
+                    <div class="fortune-header">✨ Your Fortune ✨</div>
+                    <div class="fortune-message" id="fortuneMessage"></div>
+                    <div class="lucky-numbers-display">
+                        <span class="label">Lucky Numbers:</span>
+                        <span class="numbers" id="displayLuckyNumbers"></span>
+                    </div>
+                </div>
+
+                <div class="chinese-phrase-card" id="chinesePhraseCard">
+                    <div class="phrase-header">🐉 Learn Chinese</div>
+                    <div class="chinese-text" id="chineseText"></div>
+                    <div class="pinyin" id="pinyinText"></div>
+                    <div class="english-meaning" id="englishMeaning"></div>
+                </div>
+
+                <div class="share-actions">
+                    <button class="share-btn" onclick="shareFortune()">
+                        📤 Share Fortune
+                    </button>
+                    <button class="copy-btn" onclick="copyFortune()">
+                        📋 Copy to Clipboard
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Made with 🧧 and ✨</p>
+        </footer>
+    </div>
+
+    <div class="confetti-container" id="confetti"></div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
